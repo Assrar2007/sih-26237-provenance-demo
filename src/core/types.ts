@@ -75,3 +75,29 @@ export type LedgerValidation = {
   checkedEntries: number;
   error?: string;
 };
+
+export type VerificationOutcome = {
+  id: string;
+  at: string;
+  fileName: string;
+  status: VerificationReport['status'];
+};
+
+export type KeyLifecycleEvent = {
+  schema: 'sih26237.key-lifecycle.v1';
+  id: string;
+  keyId: string;
+  label: string;
+  action: 'enrolled' | 'revoked' | 'reauthorized';
+  at: string;
+};
+
+export type SessionPackageRecord = {
+  pkg: DistributionPackage;
+  origin: 'created' | 'imported';
+  sourceName: string;
+  addedAt: string;
+  exportedAt: string | null;
+};
+
+export type EntryVerificationState = 'verified' | 'invalid-signature' | 'unknown-key' | 'chain-break';
